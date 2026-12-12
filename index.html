@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#00a859" />
+  <meta name="theme-color" content="#16a34a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="All Sell" />
   <meta name="description" content="All Sell — Buy & Sell Anything. Phones, Fashion, Electronics, Food, Cars, Services & more." />
   <title>All Sell — Online Marketplace</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://js.paystack.co/v1/inline.js"></script>
   <style>
     :root {
-      --primary: #00a859;
-      --primary-dark: #008746;
-      --primary-light: #e6f7ef;
-      --primary-soft: #f0fbf5;
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --primary-light: #dcfce7;
+      --primary-soft: #f0fdf4;
       --bg: #f4f6f8;
       --surface: #ffffff;
       --text: #1c242b;
@@ -41,7 +42,7 @@
     .navbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm); }
     .nav-container { max-width: 1240px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; color: var(--text); }
-    .brand-logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; letter-spacing: -0.5px; box-shadow: 0 3px 10px rgba(0, 168, 89, 0.28); }
+    .brand-logo-img { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; display: block; box-shadow: 0 3px 10px rgba(22, 163, 74, 0.28); }
     .brand-name { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: var(--primary-dark); }
     .nav-search { flex: 1; max-width: 440px; min-width: 210px; display: flex; position: relative; }
     .nav-search input { width: 100%; padding: 10px 44px 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 14px; outline: none; transition: border-color 0.2s; background: #f9fafb; }
@@ -49,8 +50,8 @@
     .nav-search button { position: absolute; right: 4px; top: 4px; bottom: 4px; background: var(--primary); color: #fff; border: none; border-radius: 6px; padding: 0 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .nav-search button:hover { background: var(--primary-dark); }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .wallet-pill { display: flex; align-items: center; gap: 6px; background: var(--primary-light); color: var(--primary-dark); border: 1px solid #b7ebcf; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
-    .wallet-pill:hover { background: #d3f3e2; }
+    .wallet-pill { display: flex; align-items: center; gap: 6px; background: var(--primary-light); color: var(--primary-dark); border: 1px solid #bbf7d0; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+    .wallet-pill:hover { background: #bbf7d0; }
     .wallet-plus { background: var(--primary); color: #fff; width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1; }
     .admin-pill { background: var(--gold-light); color: var(--gold-dark); border: 1px solid #fcd34d; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .nav-btn { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
@@ -60,7 +61,7 @@
     .nav-btn-primary:hover { background: var(--primary-dark); color: #fff; }
     .nav-btn-admin { background: #fffbeb; color: var(--gold-dark); border-color: #fcd34d; }
     .nav-btn-admin:hover, .nav-btn-admin.active { background: var(--gold); color: #fff; border-color: var(--gold); }
-    .install-btn { background: #ecfdf5; color: var(--primary-dark); border: 1.5px solid var(--primary); }
+    .install-btn { background: #f0fdf4; color: var(--primary-dark); border: 1.5px solid var(--primary); }
     .install-btn:hover { background: var(--primary); color: #fff; }
     .badge { background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px; min-width: 18px; text-align: center; }
     .nav-btn.active .badge { background: #fff; color: var(--primary-dark); }
@@ -69,7 +70,7 @@
 
     /* Layout & Hero */
     .main { max-width: 1240px; width: 100%; margin: 0 auto; padding: 20px 16px 48px; flex: 1; }
-    .hero { background: linear-gradient(120deg, #008746 0%, #00a859 60%, #10b981 100%); color: #fff; border-radius: var(--radius); padding: 26px 28px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; box-shadow: 0 8px 24px rgba(0, 168, 89, 0.2); }
+    .hero { background: linear-gradient(120deg, #15803d 0%, #16a34a 60%, #22c55e 100%); color: #fff; border-radius: var(--radius); padding: 26px 28px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; box-shadow: 0 8px 24px rgba(22, 163, 74, 0.22); }
     .hero h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.4px; }
     .hero p { font-size: 14px; opacity: 0.94; max-width: 560px; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -86,7 +87,7 @@
     .categories-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
     .cat-btn { flex: 0 0 auto; background: var(--surface); border: 1.5px solid var(--border); color: var(--text); padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; white-space: nowrap; }
     .cat-btn:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-soft); }
-    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 3px 10px rgba(0, 168, 89, 0.25); }
+    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 3px 10px rgba(22, 163, 74, 0.25); }
 
     /* Product Cards */
     .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
@@ -149,7 +150,7 @@
     /* Dashboards & Tables */
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
     .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); }
-    .stat-card.admin-highlight { background: linear-gradient(135deg, #008746, #00a859); color: #fff; border-color: transparent; }
+    .stat-card.admin-highlight { background: linear-gradient(135deg, #15803d, #16a34a); color: #fff; border-color: transparent; }
     .stat-card.admin-highlight .stat-label { color: rgba(255, 255, 255, 0.85); }
     .stat-card.admin-highlight .stat-value { color: #fff; }
     .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
@@ -195,7 +196,7 @@
     .preview-thumb-card { position: relative; aspect-ratio: 1 / 1; border-radius: var(--radius-sm); overflow: hidden; border: 1.5px solid var(--border); background: #f8fafc; }
     .preview-thumb-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .preview-remove-btn { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; border: none; background: rgba(220, 38, 38, 0.92); color: #fff; font-size: 13px; font-weight: 800; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
-    .preview-main-tag { position: absolute; bottom: 4px; left: 4px; background: rgba(0, 168, 89, 0.92); color: #fff; font-size: 9px; font-weight: 800; text-transform: uppercase; padding: 2px 5px; border-radius: 4px; }
+    .preview-main-tag { position: absolute; bottom: 4px; left: 4px; background: rgba(22, 163, 74, 0.94); color: #fff; font-size: 9px; font-weight: 800; text-transform: uppercase; padding: 2px 5px; border-radius: 4px; }
     .upload-status { font-size: 12px; color: var(--primary-dark); font-weight: 600; margin-top: 8px; }
 
     .role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -217,9 +218,9 @@
     .gallery-counter { position: absolute; bottom: 8px; right: 8px; background: rgba(28, 36, 43, 0.78); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
     .detail-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
     .detail-thumb-btn { flex: 0 0 auto; width: 58px; height: 58px; padding: 0; border-radius: 8px; overflow: hidden; border: 2px solid var(--border); cursor: pointer; background: #f8fafc; }
-    .detail-thumb-btn.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(0, 168, 89, 0.2); }
+    .detail-thumb-btn.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22); }
     .detail-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .delivery-info-box { background: var(--primary-soft); border: 1px solid #b7ebcf; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12px; color: var(--text); margin-bottom: 16px; }
+    .delivery-info-box { background: var(--primary-soft); border: 1px solid #bbf7d0; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12px; color: var(--text); margin-bottom: 16px; }
 
     /* Install & Toasts */
     .install-steps { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
@@ -255,7 +256,7 @@
   <header class="navbar">
     <div class="nav-container">
       <div class="brand" onclick="navigate('home')">
-        <div class="brand-logo">AS</div>
+        <img id="headerLogoImg" class="brand-logo-img" alt="All Sell Logo" />
         <span class="brand-name">All Sell</span>
       </div>
 
@@ -360,7 +361,7 @@
   </main>
 
   <footer>
-    <strong>All Sell</strong> &mdash; Fresh Nigerian Marketplace &bull; Saved locally in your browser &bull;
+    <strong>All Sell</strong> &mdash; Fresh Nigerian Marketplace &bull; Synced live with Supabase &bull;
     <a href="#" onclick="event.preventDefault(); handleInstallClick();" style="color:var(--primary-dark); font-weight:700; text-decoration:none;">Add to Home Screen</a>
   </footer>
 
@@ -389,7 +390,7 @@
             <button type="button" class="password-toggle" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Show password" title="Show / Hide Password"></button>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Login</button>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width:100%; padding:12px;">Login</button>
         <p style="font-size:12px; color:var(--text-muted); text-align:center; margin-top:12px;">
           New here? <a href="#" onclick="event.preventDefault(); switchAuthMode('signup')" style="color:var(--primary-dark); font-weight:700;">Create a real account</a>
         </p>
@@ -433,7 +434,7 @@
             <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signupConfirmPassword', this)" aria-label="Show confirm password" title="Show / Hide Password"></button>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Create Account</button>
+        <button type="submit" id="signupSubmitBtn" class="btn btn-primary" style="width:100%; padding:12px;">Create Account</button>
       </form>
     </div>
   </div>
@@ -471,7 +472,7 @@
             <input type="file" id="prodPhotoFile" accept="image/*" multiple onchange="handlePhotoSelected(event)" />
             <div style="font-size:24px; margin-bottom:4px;">📷</div>
             <div style="font-weight:700; font-size:14px; color:var(--primary-dark);" id="uploadPromptText">Tap to choose up to 5 photos from gallery or camera</div>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Pick multiple at once or add one by one &bull; Saved as base64</div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Pick multiple at once or add one by one &bull; Synced as base64</div>
           </label>
           <div class="upload-preview-grid" id="photoPreviewGrid"></div>
           <div class="upload-status" id="photoStatusText">0 / 5 photos selected</div>
@@ -506,7 +507,7 @@
         <h3 class="modal-title">My Wallet</h3>
         <button class="modal-close" onclick="closeModal('walletModal')">&times;</button>
       </div>
-      <div style="background:var(--primary-soft); border:1px solid #b7ebcf; border-radius:var(--radius-sm); padding:16px; margin-bottom:16px; text-align:center;">
+      <div style="background:var(--primary-soft); border:1px solid #bbf7d0; border-radius:var(--radius-sm); padding:16px; margin-bottom:16px; text-align:center;">
         <div style="font-size:12px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Available Balance</div>
         <div id="walletModalBalance" style="font-size:28px; font-weight:800; color:var(--primary-dark); margin-top:4px;">₦0</div>
       </div>
@@ -521,7 +522,7 @@
           <button type="button" class="btn btn-outline btn-sm" onclick="setTopUp(20000)">+ ₦20,000</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="setTopUp(100000)">+ ₦100,000</button>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Add Funds to Wallet</button>
+        <button type="submit" id="walletSubmitBtn" class="btn btn-primary" style="width:100%; padding:12px;">Add Funds to Wallet</button>
       </form>
     </div>
   </div>
@@ -541,8 +542,20 @@
 
   <script>
     // ==========================================
-    // PAYSTACK, DELIVERY & PLATFORM CONFIG
+    // SUPABASE, PAYSTACK, DELIVERY & PLATFORM CONFIG
     // ==========================================
+    const SUPABASE_URL = "https://qofltghgtwusqhchbpwx.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_6YwNHRWgM80dAkh3_7hDHw_g2gRPjnF";
+    const TABLES = {
+      USERS: "allsell_users",
+      PRODUCTS: "allsell_products",
+      ORDERS: "allsell_orders"
+    };
+
+    const sb = (window.supabase && typeof window.supabase.createClient === "function")
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
     const paystackPublicKey = "pk_live_85ffe733d83f5330ef9bd81bd6664d710597429a";
     const OWNER_ACCOUNT_NAME = "Cush Luxury wears";
     const COMMISSION_RATE = 0.05; // 5% to Admin Wallet, 95% to Seller Wallet
@@ -586,84 +599,169 @@
     }
 
     // ==========================================
-    // PWA SETUP: ICON, MANIFEST & SERVICE WORKER
+    // ALL SELL LOGO GENERATOR & INLINE PWA SETUP
     // ==========================================
     let deferredInstallPrompt = null;
 
-    function generateAppIconDataUrl(size) {
+    function generateAllSellLogoBase64(size) {
       const canvas = document.createElement("canvas");
-      canvas.width = size; canvas.height = size;
+      canvas.width = size;
+      canvas.height = size;
       const ctx = canvas.getContext("2d");
-      const r = size * 0.22;
-      ctx.fillStyle = "#00a859";
+
+      // Full-bleed #16a34a green background for clean maskable/standalone icon
+      ctx.fillStyle = "#16a34a";
+      ctx.fillRect(0, 0, size, size);
+
+      const cx = size / 2;
+
+      // White shopping bag handle arch
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = Math.max(2, size * 0.062);
+
+      const bagTop = size * 0.285;
+      const bagBottom = size * 0.655;
+      const topHalfW = size * 0.195;
+      const botHalfW = size * 0.245;
+      const handleR = size * 0.115;
+
       ctx.beginPath();
-      ctx.moveTo(r, 0); ctx.lineTo(size - r, 0); ctx.quadraticCurveTo(size, 0, size, r);
-      ctx.lineTo(size, size - r); ctx.quadraticCurveTo(size, size, size - r, size);
-      ctx.lineTo(r, size); ctx.quadraticCurveTo(0, size, 0, size - r);
-      ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0); ctx.closePath(); ctx.fill();
-      const grad = ctx.createLinearGradient(0, 0, size, size);
-      grad.addColorStop(0, "rgba(255,255,255,0.18)"); grad.addColorStop(1, "rgba(0,0,0,0.12)");
-      ctx.fillStyle = grad; ctx.fill();
+      ctx.arc(cx, bagTop, handleR, Math.PI, 0, false);
+      ctx.stroke();
+
+      // White rounded trapezoid shopping bag body
+      const r = size * 0.035;
+      ctx.beginPath();
+      ctx.moveTo(cx - topHalfW + r, bagTop);
+      ctx.lineTo(cx + topHalfW - r, bagTop);
+      ctx.quadraticCurveTo(cx + topHalfW, bagTop, cx + topHalfW + r * 0.25, bagTop + r);
+      ctx.lineTo(cx + botHalfW - r * 0.2, bagBottom - r);
+      ctx.quadraticCurveTo(cx + botHalfW, bagBottom, cx + botHalfW - r, bagBottom);
+      ctx.lineTo(cx - botHalfW + r, bagBottom);
+      ctx.quadraticCurveTo(cx - botHalfW, bagBottom, cx - botHalfW + r * 0.2, bagBottom - r);
+      ctx.lineTo(cx - topHalfW - r * 0.25, bagTop + r);
+      ctx.quadraticCurveTo(cx - topHalfW, bagTop, cx - topHalfW + r, bagTop);
+      ctx.closePath();
+      ctx.fillStyle = "#16a34a";
+      ctx.fill();
+      ctx.stroke();
+
+      // Crisp geometric white Naira (₦) inside the bag
+      const nW = size * 0.14;
+      const nH = size * 0.16;
+      const nTop = (bagTop + bagBottom) / 2 - nH / 2 + size * 0.012;
+      const nBot = nTop + nH;
+      const nLeft = cx - nW / 2;
+      const nRight = cx + nW / 2;
+      const barExtend = size * 0.032;
+
+      ctx.lineWidth = Math.max(2, size * 0.036);
+      ctx.lineCap = "butt";
+      ctx.lineJoin = "miter";
+      ctx.beginPath();
+      ctx.moveTo(nLeft, nBot);
+      ctx.lineTo(nLeft, nTop);
+      ctx.lineTo(nRight, nBot);
+      ctx.lineTo(nRight, nTop);
+      ctx.stroke();
+
+      // Two horizontal Naira bars
+      ctx.lineWidth = Math.max(1.5, size * 0.025);
+      const y1 = nTop + nH * 0.39;
+      const y2 = nTop + nH * 0.62;
+      ctx.beginPath();
+      ctx.moveTo(nLeft - barExtend, y1);
+      ctx.lineTo(nRight + barExtend, y1);
+      ctx.moveTo(nLeft - barExtend, y2);
+      ctx.lineTo(nRight + barExtend, y2);
+      ctx.stroke();
+
+      // Bold white "ALL SELL" wordmark below the bag
       ctx.fillStyle = "#ffffff";
-      ctx.font = `900 ${Math.round(size * 0.42)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("AS", size / 2, size / 2 + size * 0.03);
+      ctx.font = `900 ${Math.round(size * 0.145)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("ALL SELL", cx, size * 0.805);
+
       return canvas.toDataURL("image/png");
     }
 
     function initPWA() {
       try {
-        const icon192 = generateAppIconDataUrl(192);
-        const icon512 = generateAppIconDataUrl(512);
+        const icon192 = generateAllSellLogoBase64(192);
+        const icon512 = generateAllSellLogoBase64(512);
+
+        // Header logo image
+        const headerImg = document.getElementById("headerLogoImg");
+        if (headerImg) headerImg.src = icon192;
+
+        // Favicon & Apple Touch Icon
         const favicon = document.createElement("link");
-        favicon.rel = "icon"; favicon.type = "image/png"; favicon.href = icon192;
+        favicon.rel = "icon";
+        favicon.type = "image/png";
+        favicon.href = icon192;
         document.head.appendChild(favicon);
+
         const appleIcon = document.createElement("link");
-        appleIcon.rel = "apple-touch-icon"; appleIcon.href = icon192;
+        appleIcon.rel = "apple-touch-icon";
+        appleIcon.sizes = "192x192";
+        appleIcon.href = icon192;
         document.head.appendChild(appleIcon);
 
+        // Inline Web App Manifest via data URL (self-contained, zero external files)
         const manifest = {
+          id: window.location.origin + window.location.pathname,
           name: "All Sell",
           short_name: "All Sell",
           description: "All Sell online store — Buy & sell anything.",
           start_url: window.location.href,
           display: "standalone",
-          background_color: "#ffffff",
-          theme_color: "#00a859",
+          background_color: "#16a34a",
+          theme_color: "#16a34a",
           icons: [
             { src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" },
             { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
           ]
         };
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+
+        const manifestJson = JSON.stringify(manifest);
+        const manifestDataUrl = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(manifestJson);
         const manifestLink = document.createElement("link");
-        manifestLink.rel = "manifest"; manifestLink.href = URL.createObjectURL(manifestBlob);
+        manifestLink.rel = "manifest";
+        manifestLink.href = manifestDataUrl;
         document.head.appendChild(manifestLink);
 
-        const CACHE_NAME = "allsell-pwa-v1";
+        const CACHE_NAME = "allsell-pwa-v2";
         if ("caches" in window && window.location.protocol.startsWith("http")) {
           caches.open(CACHE_NAME).then(cache => cache.add(window.location.href).catch(() => {})).catch(() => {});
         }
         if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
-          const swCode = `const CACHE_NAME='allsell-pwa-v1';self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(['./'])).catch(()=>{}));self.skipWaiting();});self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim());});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(cached=>cached||fetch(e.request).then(res=>{const copy=res.clone();caches.open(CACHE_NAME).then(c=>c.put(e.request,copy)).catch(()=>{});return res;}).catch(()=>cached)));});`;
           fetch("./sw.js", { method: "HEAD" })
             .then(res => res.ok ? navigator.serviceWorker.register("./sw.js") : null)
-            .catch(() => { void swCode; });
+            .catch(() => {});
         }
       } catch (err) {}
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault(); deferredInstallPrompt = e; renderNavbar();
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      renderNavbar();
     });
+
     window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null; showToast("All Sell installed to your home screen!"); renderNavbar();
+      deferredInstallPrompt = null;
+      showToast("All Sell installed to your home screen!");
+      renderNavbar();
     });
 
     function isIosDevice() {
       const ua = navigator.userAgent || "";
       return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     }
+
     function isStandaloneMode() {
       return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
     }
@@ -674,7 +772,9 @@
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
         if (choice && choice.outcome === "accepted") showToast("Installing All Sell...");
-        deferredInstallPrompt = null; renderNavbar(); return;
+        deferredInstallPrompt = null;
+        renderNavbar();
+        return;
       }
       const body = document.getElementById("installModalBody");
       if (isIosDevice()) {
@@ -689,12 +789,12 @@
         `;
       } else {
         body.innerHTML = `
-          <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">Add <strong>All Sell</strong> to your home screen for a fast, app-like experience:</p>
+          <p style="font-size:14px; color:var(--text-muted); margin-bottom:10px;">Add <strong>All Sell</strong> to your home screen for a fast, standalone app experience:</p>
           <div class="install-steps">
-            <div class="install-step"><div class="step-num">📱</div><div><strong>Android (Chrome):</strong> Tap the browser menu (<strong>&#8942;</strong>) at the top right and select <strong>Add to Home screen</strong> or <strong>Install app</strong>.</div></div>
+            <div class="install-step"><div class="step-num">📱</div><div><strong>Android (Chrome):</strong> Tap the browser menu (<strong>&#8942;</strong>) at the top right and select <strong>Install app</strong> or <strong>Add to Home screen</strong>.</div></div>
             <div class="install-step"><div class="step-num">🍎</div><div><strong>iPhone (Safari):</strong> Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong>.</div></div>
           </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Note: Automatic one-tap install prompts work when All Sell is opened over HTTPS or localhost in Chrome/Edge on Android.</p>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Note: Full standalone install (without Chrome badge) works when All Sell is opened over HTTPS (such as GitHub Pages) in Chrome on Android.</p>
           <button class="btn btn-primary" style="width:100%;" onclick="closeModal('installModal')">Close</button>
         `;
       }
@@ -702,7 +802,7 @@
     }
 
     // ==========================================
-    // CONSTANTS & STORAGE KEYS
+    // CONSTANTS & IN-MEMORY SUPABASE CACHE
     // ==========================================
     const CATEGORIES = [
       { name: "All", icon: "🛍️" },
@@ -720,14 +820,8 @@
       { name: "Others", icon: "📦" }
     ];
 
-    const KEYS = {
-      USERS: "allsell_users",
-      CURRENT_USER: "allsell_current_user",
-      PRODUCTS: "allsell_products",
-      CARTS: "allsell_carts",
-      ORDERS: "allsell_orders",
-      ADMIN_WALLET: "allsell_admin_wallet"
-    };
+    const SESSION_KEY = "allsell_session_uid";
+    const CART_KEY = "allsell_carts";
 
     const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
@@ -736,6 +830,13 @@
         <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="13">All Sell</text>
       </svg>`
     );
+
+    let dbState = {
+      users: [],
+      products: [],
+      orders: [],
+      loading: true
+    };
 
     let state = {
       view: "home",
@@ -751,23 +852,232 @@
     };
 
     // ==========================================
-    // STORAGE & PHOTO HELPERS
+    // SUPABASE SCHEMA-ADAPTIVE HELPERS
     // ==========================================
-    function readStore(key, fallback) {
-      try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
-      catch (e) { return fallback; }
+    function toSnakeCase(str) {
+      return str.replace(/[A-Z]/g, ch => "_" + ch.toLowerCase());
     }
-    function writeStore(key, value) {
-      try { localStorage.setItem(key, JSON.stringify(value)); return true; }
-      catch (e) { showToast("Device storage is full. Try deleting old products or uploading fewer/smaller photos.", true); return false; }
+
+    function mapKeys(obj, mode) {
+      const out = {};
+      Object.entries(obj).forEach(([k, v]) => {
+        if (v === undefined) return;
+        const key = mode === "snake" ? toSnakeCase(k) : (mode === "lower" ? k.toLowerCase() : k);
+        out[key] = v;
+      });
+      return out;
     }
-    function getUsers() { return readStore(KEYS.USERS, []); }
-    function getCurrentUserId() { return localStorage.getItem(KEYS.CURRENT_USER); }
-    function getCurrentUser() { const id = getCurrentUserId(); return id ? (getUsers().find(u => u.id === id) || null) : null; }
-    function isOwnerAccount(user) { return Boolean(user && user.name && user.name.trim().toLowerCase() === OWNER_ACCOUNT_NAME.toLowerCase()); }
-    function getAdminWallet() { const val = Number(readStore(KEYS.ADMIN_WALLET, 0)); return Number.isFinite(val) ? val : 0; }
-    function saveAdminWallet(amount) { return writeStore(KEYS.ADMIN_WALLET, Math.round(Number(amount) * 100) / 100); }
-    function getProducts() { return readStore(KEYS.PRODUCTS, []); }
+
+    function parseJsonField(val, fallback) {
+      if (Array.isArray(val)) return val;
+      if (typeof val === "string") {
+        try { return JSON.parse(val); } catch (e) { return fallback; }
+      }
+      return fallback;
+    }
+
+    function normalizeUser(row) {
+      if (!row) return null;
+      const r = (row.data && typeof row.data === "object") ? { id: row.id, ...row.data } : row;
+      return {
+        id: String(r.id),
+        name: r.name || "",
+        email: (r.email || "").toLowerCase(),
+        password: r.password || "",
+        role: r.role || "buyer",
+        wallet: Number(r.wallet) || 0,
+        createdAt: r.createdAt || r.created_at || r.createdat || new Date().toISOString()
+      };
+    }
+
+    function normalizeProduct(row) {
+      if (!row) return null;
+      const r = (row.data && typeof row.data === "object") ? { id: row.id, ...row.data } : row;
+      const rawPhotos = parseJsonField(r.photos, []);
+      const single = r.photoBase64 || r.photo_base64 || r.photobase64 || "";
+      const photos = rawPhotos.length > 0 ? rawPhotos : (single ? [single] : []);
+      return {
+        id: String(r.id),
+        sellerId: String(r.sellerId || r.seller_id || r.sellerid || ""),
+        sellerName: r.sellerName || r.seller_name || r.sellername || "Seller",
+        name: r.name || "",
+        price: Number(r.price) || 0,
+        stock: parseInt(r.stock, 10) || 0,
+        category: r.category || "Others",
+        description: r.description || "",
+        photos,
+        photoBase64: photos[0] || "",
+        featuredUntil: r.featuredUntil || r.featured_until || r.featureduntil || null,
+        createdAt: r.createdAt || r.created_at || r.createdat || new Date().toISOString(),
+        updatedAt: r.updatedAt || r.updated_at || r.updatedat || null
+      };
+    }
+
+    function normalizeOrder(row) {
+      if (!row) return null;
+      const r = (row.data && typeof row.data === "object") ? { id: row.id, ...row.data } : row;
+      const items = parseJsonField(r.items, []);
+      const total = Number(r.total) || 0;
+      const itemsSubtotal = Number(r.itemsSubtotal ?? r.items_subtotal ?? r.itemssubtotal ?? total);
+      const deliveryFee = Number(r.deliveryFee ?? r.delivery_fee ?? r.deliveryfee ?? 0);
+      const commission = Number(r.commission ?? Math.round(itemsSubtotal * COMMISSION_RATE * 100) / 100);
+      return {
+        id: String(r.id),
+        paymentReference: r.paymentReference || r.payment_reference || r.paymentreference || "",
+        buyerId: String(r.buyerId || r.buyer_id || r.buyerid || ""),
+        buyerName: r.buyerName || r.buyer_name || r.buyername || "",
+        buyerEmail: r.buyerEmail || r.buyer_email || r.buyeremail || "",
+        items,
+        itemsSubtotal,
+        deliveryFee,
+        deliveryLabel: r.deliveryLabel || r.delivery_label || r.deliverylabel || "",
+        deliveryDays: Number(r.deliveryDays ?? r.delivery_days ?? r.deliverydays ?? DELIVERY_DAYS),
+        total,
+        commission,
+        status: r.status || "Confirmed",
+        createdAt: r.createdAt || r.created_at || r.createdat || new Date().toISOString()
+      };
+    }
+
+    const tableModeCache = {};
+    const tableDroppedCols = {};
+
+    async function sbMutate(table, op, dataObj, matchId = null) {
+      if (!sb) throw new Error("Supabase client not loaded.");
+      const modes = tableModeCache[table]
+        ? [tableModeCache[table], "snake", "camel", "lower"]
+        : ["snake", "camel", "lower"];
+      const uniqueModes = [...new Set(modes)];
+      const dropped = tableDroppedCols[table] || new Set();
+      tableDroppedCols[table] = dropped;
+
+      let lastErr = null;
+      for (const mode of uniqueModes) {
+        let payload = mapKeys(dataObj, mode);
+        dropped.forEach(col => { delete payload[col]; });
+
+        for (let attempt = 0; attempt < 8; attempt++) {
+          let res;
+          if (op === "insert") {
+            res = await sb.from(table).insert(payload).select();
+          } else if (op === "update") {
+            res = await sb.from(table).update(payload).eq("id", matchId).select();
+          } else if (op === "delete") {
+            res = await sb.from(table).delete().eq("id", matchId);
+          }
+
+          if (!res.error) {
+            tableModeCache[table] = mode;
+            return res.data;
+          }
+
+          lastErr = res.error;
+          const msg = (res.error.message || "") + " " + (res.error.details || "");
+
+          // Missing column error -> try stripping optional missing column or switch casing
+          const pgrstMatch = msg.match(/Could not find the '([^']+)' column/i);
+          const pgMatch = msg.match(/column "([^"]+)" of relation/i) || msg.match(/column ([\w_]+) does not exist/i);
+          const missingCol = pgrstMatch ? pgrstMatch[1] : (pgMatch ? pgMatch[1] : null);
+
+          if (missingCol) {
+            // If missingCol has underscore and we're in snake mode, maybe table uses camel or lower
+            if (missingCol.includes("_") && mode === "snake") break;
+            if (/[A-Z]/.test(missingCol) && mode === "camel") break;
+            if (missingCol in payload) {
+              dropped.add(missingCol);
+              delete payload[missingCol];
+              continue;
+            }
+          }
+
+          // Stringify JSON arrays if Postgres column is TEXT instead of JSONB
+          if (/malformed array literal|invalid input syntax/i.test(msg)) {
+            let changed = false;
+            ["photos", "items"].forEach(k => {
+              if (Array.isArray(payload[k])) {
+                payload[k] = JSON.stringify(payload[k]);
+                changed = true;
+              }
+            });
+            if (changed) continue;
+          }
+
+          break;
+        }
+      }
+      throw new Error(lastErr ? lastErr.message : "Database request failed.");
+    }
+
+    async function syncFromSupabase(showErrorToast = false) {
+      if (!sb) {
+        dbState.loading = false;
+        renderAll();
+        return;
+      }
+      try {
+        const [uRes, pRes, oRes] = await Promise.all([
+          sb.from(TABLES.USERS).select("*"),
+          sb.from(TABLES.PRODUCTS).select("*"),
+          sb.from(TABLES.ORDERS).select("*")
+        ]);
+        if (uRes.error) throw uRes.error;
+        if (pRes.error) throw pRes.error;
+        if (oRes.error) throw oRes.error;
+
+        dbState.users = (uRes.data || []).map(normalizeUser).filter(Boolean);
+        dbState.products = (pRes.data || []).map(normalizeProduct).filter(Boolean);
+        dbState.orders = (oRes.data || []).map(normalizeOrder).filter(Boolean)
+          .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        dbState.loading = false;
+        renderAll();
+      } catch (err) {
+        dbState.loading = false;
+        if (showErrorToast) {
+          showToast("Supabase connection error: " + (err.message || "Check tables & RLS policies."), true);
+        }
+        renderAll();
+      }
+    }
+
+    function setupRealtimeAndAutoSync() {
+      if (sb) {
+        try {
+          sb.channel("allsell-realtime")
+            .on("postgres_changes", { event: "*", schema: "public", table: TABLES.PRODUCTS }, () => syncFromSupabase(false))
+            .on("postgres_changes", { event: "*", schema: "public", table: TABLES.ORDERS }, () => syncFromSupabase(false))
+            .on("postgres_changes", { event: "*", schema: "public", table: TABLES.USERS }, () => syncFromSupabase(false))
+            .subscribe();
+        } catch (e) {}
+      }
+      window.addEventListener("focus", () => syncFromSupabase(false));
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) syncFromSupabase(false);
+      });
+      setInterval(() => {
+        if (!document.hidden) syncFromSupabase(false);
+      }, 15000);
+    }
+
+    // ==========================================
+    // DATA ACCESSORS (FROM SUPABASE MEMORY)
+    // ==========================================
+    function getUsers() { return dbState.users; }
+    function getCurrentUserId() { return localStorage.getItem(SESSION_KEY); }
+    function getCurrentUser() {
+      const id = getCurrentUserId();
+      return id ? (dbState.users.find(u => u.id === id) || null) : null;
+    }
+    function isOwnerAccount(user) {
+      return Boolean(user && user.name && user.name.trim().toLowerCase() === OWNER_ACCOUNT_NAME.toLowerCase());
+    }
+    function getAdminWallet() {
+      return Math.round(dbState.orders.reduce((sum, o) => {
+        const comm = o.commission != null ? Number(o.commission) : Math.round((o.itemsSubtotal ?? o.total) * COMMISSION_RATE * 100) / 100;
+        return sum + (Number.isFinite(comm) ? comm : 0);
+      }, 0) * 100) / 100;
+    }
+    function getProducts() { return dbState.products; }
+    function getOrders() { return dbState.orders; }
     function getProductPhotos(p) {
       if (!p) return [];
       if (Array.isArray(p.photos) && p.photos.length > 0) return p.photos;
@@ -778,11 +1088,21 @@
       const photos = getProductPhotos(p);
       return photos.length > 0 ? photos[0] : FALLBACK_IMG;
     }
-    function getCartsMap() { return readStore(KEYS.CARTS, {}); }
-    function getOrders() { return readStore(KEYS.ORDERS, []); }
+
+    // Cart kept locally on buyer's browser before checkout
+    function getCartsMap() {
+      try { const raw = localStorage.getItem(CART_KEY); return raw ? JSON.parse(raw) : {}; }
+      catch (e) { return {}; }
+    }
     function activeCartOwnerKey() { const user = getCurrentUser(); return user ? user.id : "guest"; }
     function getActiveCart() { return getCartsMap()[activeCartOwnerKey()] || []; }
-    function saveActiveCart(items) { const carts = getCartsMap(); carts[activeCartOwnerKey()] = items; writeStore(KEYS.CARTS, carts); }
+    function saveActiveCart(items) {
+      try {
+        const carts = getCartsMap();
+        carts[activeCartOwnerKey()] = items;
+        localStorage.setItem(CART_KEY, JSON.stringify(carts));
+      } catch (e) {}
+    }
 
     // ==========================================
     // UTILITIES
@@ -791,7 +1111,13 @@
       return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
     function formatNaira(amount) { return "₦" + (Number(amount) || 0).toLocaleString("en-NG", { maximumFractionDigits: 2 }); }
-    function uid(prefix = "id") { return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`; }
+    function generateUUID() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") return window.crypto.randomUUID();
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0;
+        return (c === "x" ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+    }
     function formatDate(iso) { return new Date(iso).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }); }
     function isProductFeatured(product) { return Boolean(product && product.featuredUntil && new Date(product.featuredUntil).getTime() > Date.now()); }
     function getFeaturedTimeLeft(product) {
@@ -809,7 +1135,7 @@
       el.className = "toast" + (isError ? " error" : "");
       el.textContent = msg;
       container.appendChild(el);
-      setTimeout(() => el.remove(), 3400);
+      setTimeout(() => el.remove(), 3600);
     }
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
@@ -837,6 +1163,7 @@
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== viewName);
       });
       renderAll();
+      syncFromSupabase(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -908,22 +1235,32 @@
       document.getElementById("topUpAmount").value = "";
       openModal("walletModal");
     }
+
     function setTopUp(val) { document.getElementById("topUpAmount").value = val; }
-    function handleTopUpWallet(e) {
+
+    async function handleTopUpWallet(e) {
       e.preventDefault();
       const amount = Number(document.getElementById("topUpAmount").value);
       if (!amount || amount < 100) { showToast("Minimum top-up amount is ₦100.", true); return; }
-      const user = getCurrentUser(); if (!user) return;
-      const users = getUsers();
-      const idx = users.findIndex(u => u.id === user.id);
-      if (idx !== -1) {
-        users[idx].wallet = (Number(users[idx].wallet) || 0) + amount;
-        if (writeStore(KEYS.USERS, users)) { closeModal("walletModal"); showToast(`${formatNaira(amount)} added to your wallet!`); renderAll(); }
+      const user = getCurrentUser();
+      if (!user) return;
+      const btn = document.getElementById("walletSubmitBtn");
+      btn.disabled = true; btn.textContent = "Adding Funds...";
+      try {
+        const nextBal = Math.round(((Number(user.wallet) || 0) + amount) * 100) / 100;
+        await sbMutate(TABLES.USERS, "update", { wallet: nextBal }, user.id);
+        await syncFromSupabase(false);
+        closeModal("walletModal");
+        showToast(`${formatNaira(amount)} added to your wallet!`);
+      } catch (err) {
+        showToast("Could not update wallet: " + err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = "Add Funds to Wallet";
       }
     }
 
     // ==========================================
-    // AUTHENTICATION (NO DEMO ACCOUNTS)
+    // AUTHENTICATION (SUPABASE `allsell_users`)
     // ==========================================
     function openAuthModal(mode = "login", preferredRole = "buyer") {
       resetPasswordFields();
@@ -931,6 +1268,7 @@
       if (mode === "signup") selectRole(preferredRole);
       openModal("authModal");
     }
+
     function switchAuthMode(mode) {
       state.authMode = mode;
       const isLogin = mode === "login";
@@ -941,69 +1279,119 @@
       document.getElementById("authModalTitle").textContent = isLogin ? "Login to All Sell" : "Create Your Account";
       resetPasswordFields();
     }
+
     function selectRole(role) {
       document.getElementById("roleOptBuyer").classList.toggle("selected", role === "buyer");
       document.getElementById("roleOptSeller").classList.toggle("selected", role === "seller");
       document.querySelector(`input[name="signupRole"][value="${role}"]`).checked = true;
     }
+
     function mergeGuestCartIntoUser(userId) {
-      const carts = getCartsMap();
-      const guestCart = carts["guest"] || [];
-      if (guestCart.length === 0) return;
-      const userCart = carts[userId] || [];
-      const products = getProducts();
-      guestCart.forEach(gItem => {
-        const prod = products.find(p => p.id === gItem.productId);
-        if (!prod || prod.sellerId === userId) return;
-        const existing = userCart.find(uItem => uItem.productId === gItem.productId);
-        if (existing) existing.qty = Math.min(prod.stock, existing.qty + gItem.qty);
-        else userCart.push({ productId: gItem.productId, qty: Math.min(prod.stock, gItem.qty), addedAt: gItem.addedAt || new Date().toISOString() });
-      });
-      carts[userId] = userCart;
-      delete carts["guest"];
-      writeStore(KEYS.CARTS, carts);
+      try {
+        const carts = getCartsMap();
+        const guestCart = carts["guest"] || [];
+        if (guestCart.length === 0) return;
+        const userCart = carts[userId] || [];
+        const products = getProducts();
+        guestCart.forEach(gItem => {
+          const prod = products.find(p => p.id === gItem.productId);
+          if (!prod || prod.sellerId === userId) return;
+          const existing = userCart.find(uItem => uItem.productId === gItem.productId);
+          if (existing) existing.qty = Math.min(prod.stock, existing.qty + gItem.qty);
+          else userCart.push({ productId: gItem.productId, qty: Math.min(prod.stock, gItem.qty), addedAt: gItem.addedAt || new Date().toISOString() });
+        });
+        carts[userId] = userCart;
+        delete carts["guest"];
+        localStorage.setItem(CART_KEY, JSON.stringify(carts));
+      } catch (e) {}
     }
 
-    function handleSignup(e) {
+    async function handleSignup(e) {
       e.preventDefault();
       const name = document.getElementById("signupName").value.trim();
       const email = document.getElementById("signupEmail").value.trim().toLowerCase();
       const password = document.getElementById("signupPassword").value;
       const confirmPassword = document.getElementById("signupConfirmPassword").value;
       const role = document.querySelector('input[name="signupRole"]:checked').value;
+
       if (!name || !email || password.length < 4) { showToast("Please fill in all fields correctly.", true); return; }
       if (password !== confirmPassword) { showToast("Passwords do not match. Please check and try again.", true); return; }
-      const users = getUsers();
-      if (users.some(u => u.email === email)) { showToast("An account with this email already exists. Please login.", true); return; }
-      const newUser = { id: uid("usr"), name, email, password, role, wallet: 0, createdAt: new Date().toISOString() };
-      users.push(newUser);
-      if (!writeStore(KEYS.USERS, users)) return;
-      localStorage.setItem(KEYS.CURRENT_USER, newUser.id);
-      mergeGuestCartIntoUser(newUser.id);
-      document.getElementById("signupForm").reset(); resetPasswordFields(); closeModal("authModal");
-      showToast(`Welcome, ${newUser.name}! Account created.`);
-      if (isOwnerAccount(newUser)) navigate("admin");
-      else if (newUser.role === "seller") navigate("seller");
-      else renderAll();
+
+      const btn = document.getElementById("signupSubmitBtn");
+      btn.disabled = true; btn.textContent = "Creating Account...";
+
+      try {
+        await syncFromSupabase(false);
+        if (getUsers().some(u => u.email === email)) {
+          showToast("An account with this email already exists. Please login.", true);
+          return;
+        }
+
+        const newUser = {
+          id: generateUUID(),
+          name,
+          email,
+          password,
+          role,
+          wallet: 0,
+          createdAt: new Date().toISOString()
+        };
+
+        const inserted = await sbMutate(TABLES.USERS, "insert", newUser);
+        const savedUser = (inserted && inserted[0]) ? normalizeUser(inserted[0]) : newUser;
+        await syncFromSupabase(false);
+        localStorage.setItem(SESSION_KEY, savedUser.id);
+        mergeGuestCartIntoUser(savedUser.id);
+
+        document.getElementById("signupForm").reset();
+        resetPasswordFields();
+        closeModal("authModal");
+        showToast(`Welcome, ${savedUser.name}! Account created.`);
+
+        if (isOwnerAccount(savedUser)) navigate("admin");
+        else if (savedUser.role === "seller") navigate("seller");
+        else renderAll();
+      } catch (err) {
+        showToast("Signup failed: " + err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = "Create Account";
+      }
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const password = document.getElementById("loginPassword").value;
-      const user = getUsers().find(u => u.email === email && u.password === password);
-      if (!user) { showToast("Invalid email or password.", true); return; }
-      localStorage.setItem(KEYS.CURRENT_USER, user.id);
-      mergeGuestCartIntoUser(user.id);
-      document.getElementById("loginForm").reset(); resetPasswordFields(); closeModal("authModal");
-      showToast(`Welcome back, ${user.name}!`);
-      if (isOwnerAccount(user) && state.view !== "cart") navigate("admin");
-      else if (user.role === "seller" && state.view !== "cart") navigate("seller");
-      else renderAll();
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true; btn.textContent = "Logging in...";
+
+      try {
+        await syncFromSupabase(false);
+        const user = getUsers().find(u => u.email === email && u.password === password);
+        if (!user) {
+          showToast("Invalid email or password.", true);
+          return;
+        }
+
+        localStorage.setItem(SESSION_KEY, user.id);
+        mergeGuestCartIntoUser(user.id);
+        document.getElementById("loginForm").reset();
+        resetPasswordFields();
+        closeModal("authModal");
+        showToast(`Welcome back, ${user.name}!`);
+
+        if (isOwnerAccount(user) && state.view !== "cart") navigate("admin");
+        else if (user.role === "seller" && state.view !== "cart") navigate("seller");
+        else renderAll();
+      } catch (err) {
+        showToast("Login failed: " + err.message, true);
+      } finally {
+        btn.disabled = false; btn.textContent = "Login";
+      }
     }
 
     function handleLogout() {
-      localStorage.removeItem(KEYS.CURRENT_USER);
+      localStorage.removeItem(SESSION_KEY);
       state.view = "home";
       showToast("You have logged out.");
       navigate("home");
@@ -1034,6 +1422,18 @@
       const container = document.getElementById("productsContainer");
       const countLabel = document.getElementById("productCountLabel");
       const allProducts = getProducts();
+
+      if (dbState.loading && allProducts.length === 0) {
+        countLabel.textContent = "Loading...";
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">⏳</div>
+            <h2>Loading All Sell Marketplace...</h2>
+            <p>Connecting to live store database.</p>
+          </div>
+        `;
+        return;
+      }
 
       if (allProducts.length === 0) {
         countLabel.textContent = "0 products";
@@ -1360,7 +1760,8 @@
       `;
     }
 
-    function finalizeOrder(user, paymentReference) {
+    async function finalizeOrder(user, paymentReference) {
+      await syncFromSupabase(false);
       const cart = getActiveCart();
       const products = getProducts();
       const users = getUsers();
@@ -1396,20 +1797,10 @@
         });
       }
 
-      orderItems.forEach(item => {
-        const prodIdx = products.findIndex(p => p.id === item.productId);
-        if (prodIdx !== -1) products[prodIdx].stock -= item.qty;
-        const sellerIdx = users.findIndex(u => u.id === item.sellerId);
-        if (sellerIdx !== -1) {
-          users[sellerIdx].wallet = Math.round(((Number(users[sellerIdx].wallet) || 0) + item.sellerShare) * 100) / 100;
-        }
-      });
-
-      saveAdminWallet(Math.round((getAdminWallet() + totalCommission) * 100) / 100);
       const grandTotal = itemsSubtotal + deliveryInfo.fee;
 
       const newOrder = {
-        id: "ORD-" + Date.now().toString().slice(-6),
+        id: generateUUID(),
         paymentReference,
         buyerId: user.id,
         buyerName: user.name,
@@ -1425,20 +1816,45 @@
         createdAt: new Date().toISOString()
       };
 
-      const orders = getOrders();
-      orders.unshift(newOrder);
-      writeStore(KEYS.USERS, users);
-      writeStore(KEYS.PRODUCTS, products);
-      writeStore(KEYS.ORDERS, orders);
-      saveActiveCart([]);
-      return true;
+      try {
+        await sbMutate(TABLES.ORDERS, "insert", newOrder);
+
+        // Decrement product stocks in Supabase
+        for (const item of orderItems) {
+          const prod = products.find(p => p.id === item.productId);
+          if (prod) {
+            await sbMutate(TABLES.PRODUCTS, "update", { stock: Math.max(0, prod.stock - item.qty) }, prod.id);
+          }
+        }
+
+        // Credit 95% seller payouts in Supabase (accumulate per seller in case multiple items from same seller)
+        const sellerCredits = {};
+        orderItems.forEach(item => {
+          sellerCredits[item.sellerId] = Math.round(((sellerCredits[item.sellerId] || 0) + item.sellerShare) * 100) / 100;
+        });
+        for (const [sellerId, credit] of Object.entries(sellerCredits)) {
+          const seller = users.find(u => u.id === sellerId);
+          if (seller) {
+            const nextWallet = Math.round(((Number(seller.wallet) || 0) + credit) * 100) / 100;
+            await sbMutate(TABLES.USERS, "update", { wallet: nextWallet }, seller.id);
+          }
+        }
+
+        saveActiveCart([]);
+        await syncFromSupabase(false);
+        return true;
+      } catch (err) {
+        showToast("Order save failed: " + err.message, true);
+        return false;
+      }
     }
 
-    function handlePaystackCheckout() {
+    async function handlePaystackCheckout() {
       const user = getCurrentUser();
       if (!user) { openAuthModal("signup", "buyer"); showToast("Please create an account or login to checkout.", true); return; }
       if (user.role !== "buyer") { showToast("Please use a Buyer account to place orders.", true); return; }
 
+      await syncFromSupabase(false);
       const cart = getActiveCart();
       const products = getProducts();
       if (cart.length === 0) { showToast("Your cart is empty.", true); return; }
@@ -1472,10 +1888,12 @@
           metadata: { custom_fields: [{ display_name: "Buyer Name", variable_name: "buyer_name", value: user.name }] },
           callback: function(response) {
             const ref = (response && response.reference) ? response.reference : reference;
-            if (finalizeOrder(user, ref)) {
-              showToast("Payment Successful");
-              navigate("orders");
-            }
+            finalizeOrder(user, ref).then(ok => {
+              if (ok) {
+                showToast("Payment Successful");
+                navigate("orders");
+              }
+            });
           },
           onClose: function() { showToast("Payment failed, try again", true); }
         });
@@ -1510,7 +1928,7 @@
         <div class="order-card">
           <div class="order-head">
             <div>
-              <strong>${escapeHtml(order.id)}</strong>
+              <strong>ORD-${escapeHtml(String(order.id).slice(-6).toUpperCase())}</strong>
               <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">${formatDate(order.createdAt)}</span>
               ${order.paymentReference ? `<div style="font-size:11px; color:var(--text-muted);">Ref: ${escapeHtml(order.paymentReference)}</div>` : ""}
               ${order.deliveryLabel ? `<div style="font-size:11px; color:var(--primary-dark); font-weight:600;">🚚 ${escapeHtml(order.deliveryLabel)} (${formatNaira(order.deliveryFee || 0)})</div>` : ""}
@@ -1557,25 +1975,28 @@
       return activity;
     }
 
-    function featureProduct(productId) {
+    async function featureProduct(productId) {
       const user = getCurrentUser();
       if (!user || user.role !== "seller") return;
-      const users = getUsers();
-      const userIdx = users.findIndex(u => u.id === user.id);
-      const products = getProducts();
-      const prodIdx = products.findIndex(p => p.id === productId && p.sellerId === user.id);
-      if (userIdx === -1 || prodIdx === -1) return;
-      if (isProductFeatured(products[prodIdx])) { showToast("This product is already featured!"); return; }
-      if ((Number(users[userIdx].wallet) || 0) < FEATURED_FEE) {
+      const prod = getProducts().find(p => p.id === productId && p.sellerId === user.id);
+      if (!prod) return;
+      if (isProductFeatured(prod)) { showToast("This product is already featured!"); return; }
+      if ((Number(user.wallet) || 0) < FEATURED_FEE) {
         showToast(`Insufficient wallet balance. You need ${formatNaira(FEATURED_FEE)} to feature a product.`, true);
         handleWalletClick(); return;
       }
-      if (!confirm(`Pay ${formatNaira(FEATURED_FEE)} from your wallet to feature "${products[prodIdx].name}" at the top of All Sell for 7 days?`)) return;
-      users[userIdx].wallet = Math.round((users[userIdx].wallet - FEATURED_FEE) * 100) / 100;
-      products[prodIdx].featuredUntil = new Date(Date.now() + FEATURED_DURATION_MS).toISOString();
-      writeStore(KEYS.USERS, users); writeStore(KEYS.PRODUCTS, products);
-      showToast(`"${products[prodIdx].name}" is now FEATURED for 7 days!`);
-      renderAll();
+      if (!confirm(`Pay ${formatNaira(FEATURED_FEE)} from your wallet to feature "${prod.name}" at the top of All Sell for 7 days?`)) return;
+
+      try {
+        const nextWallet = Math.round((user.wallet - FEATURED_FEE) * 100) / 100;
+        const featuredUntil = new Date(Date.now() + FEATURED_DURATION_MS).toISOString();
+        await sbMutate(TABLES.USERS, "update", { wallet: nextWallet }, user.id);
+        await sbMutate(TABLES.PRODUCTS, "update", { featuredUntil }, prod.id);
+        await syncFromSupabase(false);
+        showToast(`"${prod.name}" is now FEATURED for 7 days!`);
+      } catch (err) {
+        showToast("Failed to feature product: " + err.message, true);
+      }
     }
 
     function renderSellerDashboard() {
@@ -1589,7 +2010,7 @@
           if (item.sellerId === user.id) {
             const netShare = item.sellerShare != null ? item.sellerShare : Math.round(item.subtotal * 0.95 * 100) / 100;
             totalEarnings = Math.round((totalEarnings + netShare) * 100) / 100;
-            myOrderLines.push({ orderId: order.id, buyerName: order.buyerName, buyerEmail: order.buyerEmail, createdAt: order.createdAt, status: order.status, netShare, ...item });
+            myOrderLines.push({ orderId: "ORD-" + String(order.id).slice(-6).toUpperCase(), buyerName: order.buyerName, buyerEmail: order.buyerEmail, createdAt: order.createdAt, status: order.status, netShare, ...item });
           }
         });
       });
@@ -1730,7 +2151,7 @@
                   const sellerTotal = Math.round((baseItemsTotal - comm) * 100) / 100;
                   return `
                     <tr>
-                      <td><strong>${escapeHtml(o.id)}</strong></td>
+                      <td><strong>ORD-${escapeHtml(String(o.id).slice(-6).toUpperCase())}</strong></td>
                       <td><div style="font-weight:600;">${escapeHtml(o.buyerName)}</div><div style="font-size:12px; color:var(--text-muted);">${escapeHtml(o.buyerEmail)}</div></td>
                       <td style="font-weight:700;">${formatNaira(o.total)}</td>
                       <td>${formatNaira(sellerTotal)}</td>
@@ -1831,32 +2252,22 @@
     }
 
     async function handlePhotoSelected(e) {
-      const files = Array.from((e.target.files) || []);
+      const files = Array.from(e.target.files || []);
       e.target.value = "";
       if (files.length === 0) return;
 
       const remaining = MAX_PRODUCT_PHOTOS - state.pendingPhotos.length;
-      if (remaining <= 0) {
-        showToast("Maximum 5 photos allowed per product.", true);
-        return;
-      }
+      if (remaining <= 0) { showToast("Maximum 5 photos allowed per product.", true); return; }
 
       const filesToProcess = files.filter(f => f.type.startsWith("image/")).slice(0, remaining);
-      if (files.length > remaining) {
-        showToast(`Only ${remaining} more photo slot${remaining === 1 ? "" : "s"} left (max 5 per product).`, true);
-      }
-      if (filesToProcess.length === 0) {
-        showToast("Please select valid image files.", true);
-        return;
-      }
+      if (files.length > remaining) showToast(`Only ${remaining} more photo slot${remaining === 1 ? "" : "s"} left (max 5 per product).`, true);
+      if (filesToProcess.length === 0) { showToast("Please select valid image files.", true); return; }
 
       document.getElementById("photoStatusText").textContent = "Processing photo(s)...";
       for (const file of filesToProcess) {
         try {
           const base64 = await compressImageToBase64(file);
-          if (state.pendingPhotos.length < MAX_PRODUCT_PHOTOS) {
-            state.pendingPhotos.push(base64);
-          }
+          if (state.pendingPhotos.length < MAX_PRODUCT_PHOTOS) state.pendingPhotos.push(base64);
         } catch (err) {
           showToast(`Could not load "${file.name}".`, true);
         }
@@ -1894,7 +2305,7 @@
       openModal("productFormModal");
     }
 
-    function handleSaveProduct(e) {
+    async function handleSaveProduct(e) {
       e.preventDefault();
       const user = getCurrentUser();
       if (!user || user.role !== "seller") return;
@@ -1910,44 +2321,65 @@
       if (photos.length === 0) { showToast("Please upload at least 1 product photo from your phone or gallery.", true); return; }
       if (!name || price <= 0 || stock < 0 || !category || !description) { showToast("Please fill in all product details accurately.", true); return; }
 
-      const products = getProducts();
-      if (editId) {
-        const idx = products.findIndex(p => p.id === editId && p.sellerId === user.id);
-        if (idx !== -1) {
-          products[idx] = {
-            ...products[idx],
-            name, price, stock, category, description,
+      const btn = document.getElementById("saveProductBtn");
+      btn.disabled = true;
+      btn.textContent = editId ? "Saving..." : "Publishing...";
+
+      try {
+        if (editId) {
+          await sbMutate(TABLES.PRODUCTS, "update", {
+            name,
+            price,
+            stock,
+            category,
+            description,
             photos,
             photoBase64: photos[0],
             updatedAt: new Date().toISOString()
-          };
-          if (writeStore(KEYS.PRODUCTS, products)) { showToast("Product updated!"); closeModal("productFormModal"); renderAll(); }
+          }, editId);
+          showToast("Product updated!");
+        } else {
+          await sbMutate(TABLES.PRODUCTS, "insert", {
+            id: generateUUID(),
+            sellerId: user.id,
+            sellerName: user.name,
+            name,
+            price,
+            stock,
+            category,
+            description,
+            photos,
+            photoBase64: photos[0],
+            featuredUntil: null,
+            createdAt: new Date().toISOString()
+          });
+          showToast("Product published to All Sell!");
         }
-      } else {
-        products.unshift({
-          id: uid("prd"),
-          sellerId: user.id,
-          sellerName: user.name,
-          name, price, stock, category, description,
-          photos,
-          photoBase64: photos[0],
-          featuredUntil: null,
-          createdAt: new Date().toISOString()
-        });
-        if (writeStore(KEYS.PRODUCTS, products)) { showToast("Product published to All Sell!"); closeModal("productFormModal"); renderAll(); }
+        await syncFromSupabase(false);
+        closeModal("productFormModal");
+      } catch (err) {
+        showToast("Failed to save product: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = editId ? "Save Changes" : "Publish Product";
       }
     }
 
-    function deleteProduct(productId) {
+    async function deleteProduct(productId) {
       const user = getCurrentUser();
       if (!user || user.role !== "seller") return;
       if (!confirm("Are you sure you want to delete this product?")) return;
-      writeStore(KEYS.PRODUCTS, getProducts().filter(p => !(p.id === productId && p.sellerId === user.id)));
-      const carts = getCartsMap();
-      Object.keys(carts).forEach(key => { if (Array.isArray(carts[key])) carts[key] = carts[key].filter(item => item.productId !== productId); });
-      writeStore(KEYS.CARTS, carts);
-      showToast("Product deleted.");
-      renderAll();
+
+      try {
+        await sbMutate(TABLES.PRODUCTS, "delete", {}, productId);
+        const carts = getCartsMap();
+        Object.keys(carts).forEach(key => { if (Array.isArray(carts[key])) carts[key] = carts[key].filter(item => item.productId !== productId); });
+        try { localStorage.setItem(CART_KEY, JSON.stringify(carts)); } catch (e) {}
+        await syncFromSupabase(false);
+        showToast("Product deleted.");
+      } catch (err) {
+        showToast("Delete failed: " + err.message, true);
+      }
     }
 
     // ==========================================
@@ -1956,6 +2388,8 @@
     initPasswordToggles();
     initPWA();
     renderAll();
+    syncFromSupabase(true);
+    setupRealtimeAndAutoSync();
   </script>
 </body>
 </html>
